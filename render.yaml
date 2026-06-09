@@ -1,0 +1,46 @@
+# Render Blueprint — infrastructure as code
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Usage:
+#   1. Push this repo to GitHub
+#   2. Go to render.com → New → Blueprint
+#   3. Connect your repo — Render reads this file automatically
+#
+# NOTE: Set the SECRET_KEY and MONGO_URI values in the Render dashboard
+#       after first deploy (or use the Render environment group feature).
+
+services:
+  - type: web
+    name: testing-framework-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    branch: main          # change to your branch if different
+    plan: starter         # free | starter | standard | pro
+    region: oregon        # oregon | frankfurt | ohio | singapore
+
+    healthCheckPath: /health
+
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true      # Render auto-generates a secure random value
+      - key: MONGO_URI
+        sync: false              # mark as secret — you paste the Atlas URI in dashboard
+      - key: MODEL_NAME
+        value: all-MiniLM-L6-v2
+      - key: SIMILARITY_THRESHOLD
+        value: "0.75"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: REPORT_DIR
+        value: /app/reports
+      - key: LOG_DIR
+        value: /app/logs
+      - key: GUNICORN_WORKERS
+        value: "2"
+
+    disk:
+      name: reports-and-logs
+      mountPath: /app/reports
+      sizeGB: 1                  # upgrade as needed

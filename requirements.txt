@@ -1,0 +1,19 @@
+# Web framework
+Flask==3.0.3
+Flask-PyMongo==2.3.0
+pymongo==4.7.3
+Werkzeug==3.0.3
+
+# ML — CPU-only torch keeps image ~800 MB instead of ~3 GB
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.3.1+cpu
+sentence-transformers==3.0.1
+
+# Templating / serialization
+Jinja2==3.1.4
+pydantic==2.7.4
+email-validator==2.1.1
+
+# Config / utilities
+python-dotenv==1.0.1
+gunicorn==23.0.0

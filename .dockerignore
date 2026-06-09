@@ -1,0 +1,27 @@
+# Version control
+.git
+.gitignore
+
+# Secrets — NEVER bake into image
+.env
+
+# Python artifacts
+__pycache__
+*.py[cod]
+*.pyo
+*.egg-info
+.pytest_cache
+.mypy_cache
+
+# Dev tooling
+tests/
+requirements-dev.txt
+.venv
+venv
+
+# Runtime output dirs (mounted as volumes)
+logs/
+reports/
+
+# Docs
+README.md
